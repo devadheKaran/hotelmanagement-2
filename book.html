@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book - Hotel Shivneri Palace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <nav class="navbar">
+        <div class="logo">Shivneri Palace</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rooms.html">Rooms</a></li>
+            <li><a href="dining.html" class="active">Dining</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="admin.html">Admin</a></li>
+            <li><a href="abm.html">abm</a></li>
+            <li><a href="order.html">order</a></li>
+            <li><a href="book.html" class="book-nav">Book Now</a></li>
+
+        </ul>
+    </nav>
+
+    <section class="form-container">
+        <h2>Reserve Your Stay</h2>
+        <form id="reservation-form">
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="guestName" required>
+            </div>
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="tel" id="guestPhone" required>
+            </div>
+            <div class="input-group">
+                <label>Select Room</label>
+               <select id="roomType" required>
+                <option value="Peshwai Suite">FR-1 (₹12,000)</option>
+                <option value="Sahyadri View">FR-2 (₹8,500)</option>
+                <option value="Maratha Classic">FR-3 (₹5,000)</option>
+                <option value="Shivaji Grand Suite">FR-4 (₹15,000)</option>
+                <option value="Pune Heritage Room">FR-5 (₹6,000)</option>
+                <option value="Royal Fort Suite">FR-6(₹10,500)</option>
+                <option value="Deccan Luxury Room">FR-7 (₹9,000)</option>
+                <option value="Western Ghats Balcony">FR-8 (₹7,500)</option>
+                <option value="Rajwada Premium">FR-9(₹11,000)</option>
+                <option value="Tulja Family Room">FR-10 (₹8,000)</option>
+                <option value="Sinhagad Executive">FR-11 (₹6,500)</option>
+                <option value="Raigad Penthouse">FR-12 (₹20,000)</option>
+            </select>
+            </div>
+            <div class="input-group">
+                <label>Check-in Date</label>
+                <input type="date" id="checkIn" required>
+            </div>
+            <button type="submit" class="btn btn-full">Confirm Booking</button>
+        </form>
+        <div id="booking-msg"></div>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>

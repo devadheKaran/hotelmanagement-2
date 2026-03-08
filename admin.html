@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Hotel Shivneri Palace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <nav class="navbar">
+        <div class="logo">Shivneri Palace</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rooms.html">Rooms</a></li>
+            <li><a href="dining.html" class="active">Dining</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="admin.html">Admin</a></li>
+            <li><a href="abm.html">abm</a></li>
+            <li><a href="order.html">order</a></li>
+            <li><a href="book.html" class="book-nav">Book Now</a></li>
+           
+        </ul>
+    </nav>
+    <section class="admin-container">
+        <h2>Welcome, Karan</h2>
+        <div class="stats">
+            <div class="stat-box">Total Bookings: <span id="total-bookings">0</span></div>
+            <div class="stat-box">Estimated Revenue: ₹<span id="total-revenue">0</span></div>
+        </div>
+        
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Guest Name</th>
+                    <th>Phone</th>
+                    <th>Room Type</th>
+                    <th>Check-in</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="admin-table-body">
+            </tbody>
+        </table>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>

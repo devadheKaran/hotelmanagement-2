@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Messages - Hotel Shivneri Palace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        body { background-color: #f4f7f6; margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        /* Dashboard Container */
+        .admin-dashboard { 
+            max-width: 1200px; 
+            margin: 30px auto; 
+            padding: 0 15px; 
+        }
+
+        /* Header Styling */
+        .dashboard-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            background: #fff; 
+            padding: 20px 25px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+            margin-bottom: 25px; 
+            border-left: 6px solid #d4af37; 
+        }
+
+        .dashboard-header h2 { color: #333; margin: 0; font-size: 1.5rem; }
+
+        /* Table Responsiveness */
+        .table-container { 
+            background: #fff; 
+            border-radius: 12px; 
+            padding: 10px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+            overflow-x: auto; /* Mobile par table scroll karne ke liye */
+        }
+
+        table { width: 100%; border-collapse: collapse; min-width: 900px; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background-color: #fafafa; color: #555; font-weight: 600; text-transform: uppercase; font-size: 0.85rem; }
+        
+        td.msg-text { 
+            max-width: 200px; 
+            white-space: nowrap; 
+            overflow: hidden; 
+            text-overflow: ellipsis; 
+            color: #666; 
+        }
+
+        /* Badges */
+        .badge { padding: 6px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; color: white; display: inline-block; text-align: center; }
+        .bg-blue { background: #17a2b8; } 
+        .bg-green { background: #28a745; } 
+        .bg-purple { background: #6f42c1; } 
+        .bg-orange { background: #fd7e14; }
+
+        /* Buttons */
+        .action-btns { white-space: nowrap; }
+        .action-btns button { background: none; border: none; cursor: pointer; font-size: 1.2rem; margin-right: 8px; transition: 0.3s; padding: 5px; }
+        .btn-view { color: #d4af37; } 
+        .btn-view:hover { color: #b5952f; transform: scale(1.2); }
+        .btn-delete { color: #dc3545; } 
+        .btn-delete:hover { color: #a71d2a; transform: scale(1.2); }
+
+        /* Modal / Popup */
+        .modal-overlay { 
+            display: none; 
+            position: fixed; 
+            top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.7); 
+            z-index: 9999; 
+            justify-content: center; 
+            align-items: center; 
+            backdrop-filter: blur(4px);
+        }
+        .modal-box { 
+            background: #fff; 
+            padding: 30px; 
+            border-radius: 15px; 
+            width: 90%; 
+            max-width: 550px; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        .modal-box h3 { margin-top: 0; color: #d4af37; border-bottom: 2px solid #f8f8f8; padding-bottom: 15px; }
+        .modal-box p { margin: 12px 0; color: #444; line-height: 1.6; }
+        
+        .close-btn { 
+            background: #333; color: white; border: none; 
+            padding: 10px 25px; border-radius: 6px; cursor: pointer; 
+            float: right; margin-top: 20px; font-weight: bold;
+        }
+
+        /* Mobile Specific Adjustment */
+        @media (max-width: 600px) {
+            .dashboard-header { flex-direction: column; text-align: center; gap: 10px; }
+            .dashboard-header h2 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Shivneri Palace</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rooms.html">Rooms</a></li>
+            <li><a href="dining.html" class="active">Dining</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="admin.html">Admin</a></li>
+            <li><a href="abm.html">abm</a></li>
+            <li><a href="order.html">order</a></li>
+            <li><a href="book.html" class="book-nav">Book Now</a></li>
+        </ul>
+    </nav>
+
+    <section class="admin-dashboard">
+        <div class="dashboard-header">
+            <h2><i class="fas fa-envelope-open-text" style="color:#d4af37; margin-right:10px;"></i> Admin Dashboard</h2>
+            <div class="stats">Total Messages: <span id="msgCount">0</span></div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Customer Name</th>
+                        <th>Contact Info</th>
+                        <th>Inquiry Type</th>
+                        <th>Message Preview</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="messagesTableBody">
+                    </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div id="viewModal" class="modal-overlay">
+        <div class="modal-box">
+            <h3>Message Details</h3>
+            <p><strong>From:</strong> <span id="m-name"></span></p>
+            <p><strong>Contact:</strong> <span id="m-contact"></span></p>
+            <div style="background: #fdfdfd; padding: 20px; border: 1px solid #eee; border-radius: 8px; margin-top: 15px;">
+                <p id="m-text" style="white-space: pre-wrap;"></p>
+            </div>
+            <button class="close-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    
+
+    <script>
+        document.addEventListener('DOMContentLoaded', loadMessages);
+
+        function loadMessages() {
+            const tbody = document.getElementById('messagesTableBody');
+            let messages = JSON.parse(localStorage.getItem('shivneriMessages')) || [];
+            document.getElementById('msgCount').innerText = messages.length;
+
+            tbody.innerHTML = ''; 
+
+            if (messages.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 40px; color:#999; font-style: italic;">No inquiries or orders found.</td></tr>';
+                return;
+            }
+
+            for (let i = messages.length - 1; i >= 0; i--) {
+                let msg = messages[i];
+                
+                let badgeClass = "bg-blue";
+                let typeName = "Inquiry";
+
+                if(msg.type === 'order') { 
+                    badgeClass = "bg-green"; 
+                    typeName = "FOOD ORDER"; 
+                } else if(msg.type === 'events') { 
+                    badgeClass = "bg-purple"; 
+                    typeName = "Events"; 
+                } else if(msg.type === 'dining') { 
+                    badgeClass = "bg-orange"; 
+                    typeName = "Dining"; 
+                } else if(msg.type === 'feedback') { 
+                    badgeClass = "bg-green"; 
+                    typeName = "Feedback"; 
+                }
+
+                let row = `
+                    <tr>
+                        <td>${msg.date}</td>
+                        <td><strong>${msg.name}</strong></td>
+                        <td>${msg.email}<br><small>${msg.phone}</small></td>
+                        <td><span class="badge ${badgeClass}">${typeName}</span></td>
+                        <td class="msg-text">${msg.text}</td>
+                        <td class="action-btns">
+                            <button class="btn-view" onclick="viewMessage(${msg.id})" title="Read Full Message"><i class="fas fa-eye"></i></button>
+                            <button class="btn-delete" onclick="deleteMessage(${msg.id})" title="Delete Message"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            }
+        }
+
+        function viewMessage(id) {
+            let messages = JSON.parse(localStorage.getItem('shivneriMessages')) || [];
+            let msg = messages.find(m => m.id === id);
+            
+            if(msg) {
+                document.getElementById('m-name').innerText = msg.name;
+                document.getElementById('m-contact').innerText = msg.email + ' | ' + msg.phone;
+                document.getElementById('m-text').innerText = msg.text;
+                document.getElementById('viewModal').style.display = 'flex';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('viewModal').style.display = 'none';
+        }
+
+        function deleteMessage(id) {
+            if(confirm("Are you sure you want to delete this message?")) {
+                let messages = JSON.parse(localStorage.getItem('shivneriMessages')) || [];
+                messages = messages.filter(m => m.id !== id); 
+                localStorage.setItem('shivneriMessages', JSON.stringify(messages));
+                loadMessages();
+            }
+        }
+    </script>
+</body>
+</html>

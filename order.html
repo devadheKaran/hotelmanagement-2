@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Order - Hotel Shivneri Palace</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: #f4f7f6;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Responsive Container */
+        .order-wrapper {
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 80px); /* Navbar height subtracted */
+        }
+
+        .order-container { 
+            max-width: 500px; 
+            width: 100%;
+            background: #fff; 
+            padding: 40px 30px;
+            border-radius: 20px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1); 
+            text-align: center; 
+        }
+
+        .order-container h2 { 
+            color: #d4af37; 
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        #item-display { 
+            background: #fffdf5; 
+            padding: 15px; 
+            border-radius: 10px; 
+            border: 1px dashed #d4af37;
+            color: #555;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .form-group { margin-bottom: 20px; text-align: left; }
+        
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 600; 
+            color: #333; 
+        }
+
+        select, input { 
+            width: 100%; 
+            padding: 14px; 
+            border: 1.5px solid #eee; 
+            border-radius: 10px; 
+            font-size: 1rem; 
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #d4af37;
+            background-color: #fffdf5;
+        }
+
+        .btn-confirm { 
+            background: #27ae60; 
+            color: white; 
+            border: none; 
+            width: 100%; 
+            padding: 16px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            font-size: 1.1rem; 
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-confirm:hover { 
+            background: #219150; 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 480px) {
+            .order-container { padding: 30px 20px; }
+            .order-container h2 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo-wrapper" style="display: flex; align-items: center; gap: 10px;">
+            <div style="width: 40px; height: 40px; overflow: hidden;">
+                <img id="rotating-logo" src="https://img.icons8.com/color/96/crown.png" alt="Logo" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="logo">Shivneri Palace</div>
+        </div>
+        <ul class="nav-links">
+             <li><a href="index.html">Home</a></li>
+            <li><a href="rooms.html">Rooms</a></li>
+            <li><a href="dining.html" class="active">Dining</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="admin.html">Admin</a></li>
+            <li><a href="abm.html">abm</a></li>
+            <li><a href="order.html">order</a></li>
+            <li><a href="book.html" class="book-nav">Book Now</a></li>
+
+        </ul>
+    </nav>
+
+    <div class="order-wrapper">
+        <div class="order-container">
+            <h2>Place Your Order</h2>
+            <p id="item-display">Detecting selected item...</p>
+            
+            <form id="orderForm">
+                <div class="form-group">
+                    <label>Select Your Table Number:</label>
+                    <select id="tableNumber" required>
+                        <option value="" disabled selected>Choose Table</option>
+                        <option value="Table 1">Table 1 (Window Side)</option>
+                        <option value="Table 2">Table 2</option>
+                        <option value="Table 3">Table 3 (Royal Cabin)</option>
+                        <option value="Table 4">Table 4</option>
+                        <option value="Table 5">Table 5 (Family Lounge)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Special Instructions (Optional):</label>
+                    <input type="text" id="instructions" placeholder="e.g. Less spicy, Extra butter">
+                </div>
+                <button type="submit" class="btn-confirm">Confirm Order</button>
+            </form>
+        </div>
+    </div>
+
+    <div style="position: fixed; bottom: 0; left: 0; width: 100%; height: 5px; background: linear-gradient(to right, #d4af37, #f4f7f6, #d4af37); z-index: -1;"></div>
+
+    <script src="app.js"></script> 
+    <script>
+        // URL se Item ka naam nikalna
+        const urlParams = new URLSearchParams(window.location.search);
+        const itemName = urlParams.get('item') || "Special Thali";
+        document.getElementById('item-display').innerText = "Selected: " + itemName;
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const table = document.getElementById('tableNumber').value;
+            const extra = document.getElementById('instructions').value;
+            const dateStr = new Date().toLocaleDateString('en-IN', { 
+                day: '2-digit', 
+                month: 'short', 
+                year: 'numeric' 
+            });
+
+            // Order Object
+            const orderData = {
+                id: Date.now(),
+                date: dateStr,
+                name: "Table Order: " + table,
+                email: "IN-HOTEL ORDER",
+                phone: "Table: " + table,
+                type: "order", 
+                text: "ORDERED: " + itemName + " | Note: " + (extra || "No instructions")
+            };
+
+            // Save to LocalStorage
+            let allMessages = JSON.parse(localStorage.getItem('shivneriMessages')) || [];
+            allMessages.push(orderData);
+            localStorage.setItem('shivneriMessages', JSON.stringify(allMessages));
+
+            // Feedback and Redirect
+            alert("Royal Salute! Your " + itemName + " has been ordered for " + table + ".");
+            window.location.href = "dining.html";
+        });
+    </script>
+</body>
+</html>

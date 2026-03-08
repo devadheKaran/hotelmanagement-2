@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Hotel Shivneri Palace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .contact-hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1542314831-c53cd4b85d05?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            height: 30vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .contact-hero h1 { font-size: 2.5rem; margin-bottom: 10px; color: #fdfdfd; }
+        .contact-hero p { font-size: 1.2rem; color: #e0e0e0; }
+        
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+            gap: 40px;
+        }
+        .contact-info-card, .contact-form-card {
+            flex: 1;
+            min-width: 300px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .contact-info-card h2, .contact-form-card h2 { color: #333; margin-bottom: 20px; border-bottom: 2px solid #d4af37; padding-bottom: 10px; display: inline-block;}
+        .info-item { display: flex; align-items: flex-start; margin-bottom: 20px; }
+        .info-item i { color: #d4af37; font-size: 1.5rem; margin-right: 15px; margin-top: 5px; }
+        .info-item p { margin: 0; color: #555; line-height: 1.6; }
+        
+        .social-links { margin-top: 30px; }
+        .social-links a { display: inline-block; width: 40px; height: 40px; background: #333; color: white; text-align: center; line-height: 40px; border-radius: 50%; margin-right: 10px; transition: 0.3s; }
+        .social-links a:hover { background: #d4af37; transform: translateY(-3px); }
+
+        .input-group { margin-bottom: 15px; }
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 5px; font-family: inherit;
+        }
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            outline: none; border-color: #d4af37;
+        }
+        .btn-full { width: 100%; padding: 12px; background: #d4af37; color: white; border: none; border-radius: 5px; font-size: 1.1rem; cursor: pointer; transition: 0.3s; }
+        .btn-full:hover { background: #b5952f; }
+
+        .map-section { width: 100%; height: 400px; margin-bottom: -5px; }
+
+        /* --- Success Popup Styling --- */
+        .popup-overlay {
+            display: none; /* Default mein chupa rahega */
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        .popup-content {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .popup-content i { color: #d4af37; font-size: 4rem; margin-bottom: 15px; }
+        .popup-content h3 { color: #333; font-size: 1.8rem; margin-bottom: 10px; }
+        .popup-content p { color: #666; margin-bottom: 25px; line-height: 1.5; }
+        @keyframes popIn { 
+            from { transform: scale(0.7); opacity: 0; } 
+            to { transform: scale(1); opacity: 1; } 
+        }
+    </style>
+</head>
+<body>
+       <nav class="navbar">
+        <div class="logo">Shivneri Palace</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rooms.html">Rooms</a></li>
+            <li><a href="dining.html" class="active">Dining</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="admin.html">Admin</a></li>
+            <li><a href="abm.html">abm</a></li>
+            <li><a href="order.html">order</a></li>
+            <li><a href="book.html" class="book-nav">Book Now</a></li>
+
+        </ul>
+    </nav>
+    <header class="contact-hero">
+        <h1>Get in Touch</h1>
+        <p>Experience Royal Hospitality. We are here to assist you 24/7.</p>
+    </header>
+
+    <section class="contact-wrapper">
+        <div class="contact-info-card">
+            <h2>Contact Information</h2>
+            
+            <div class="info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <strong>Address</strong>
+                    <p>Senapati Bapat Road, Near Chatushrungi Temple,<br>Pune, Maharashtra 411016</p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <i class="fas fa-phone-alt"></i>
+                <div>
+                    <strong>Phone</strong>
+                    <p>+91 98765 43210<br>+91 20 1234 5678 (Landline)</p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <strong>Email</strong>
+                    <p>namaskar@shivneripalace.com<br>bookings@shivneripalace.com</p>
+                </div>
+            </div>
+
+            <div class="social-links">
+                <p><strong>Follow Us:</strong></p>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-tripadvisor"></i></a>
+            </div>
+        </div>
+        
+        <div class="contact-form-card">
+            <h2>Send a Message</h2>
+            <form id="contact-form-submit">
+                <div class="input-group">
+                    <input type="text" id="senderName" placeholder="Your Full Name" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="senderEmail" placeholder="Your Email Address" required>
+                </div>
+                <div class="input-group">
+                    <input type="tel" id="senderPhone" placeholder="Your Mobile Number" required>
+                </div>
+                <div class="input-group">
+                    <select id="inquiryType" required>
+                        <option value="" disabled selected>Select Inquiry Type</option>
+                        <option value="room_booking">Room Booking</option>
+                        <option value="events">Events & Weddings</option>
+                        <option value="dining">Dining Reservation</option>
+                        <option value="feedback">General Feedback</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <textarea id="messageText" placeholder="How can we help you today?" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-full">Send Message <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <div id="success-popup" class="popup-overlay">
+        <div class="popup-content">
+            <i class="fas fa-check-circle"></i>
+            <h3>Thank You!</h3>
+            <p>Your message has been sent successfully. Our royal team will get back to you shortly.</p>
+            <button onclick="closePopup()" class="btn btn-full" style="width: auto; padding: 10px 30px;">Close</button>
+        </div>
+    </div>
+
+    <div class="map-section">
+        <iframe src="http://googleusercontent.com/maps.google.com/3" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <footer>
+        <p>© 2026 Hotel Shivneri Palace, Pune. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('contact-form-submit').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            
+            // 1. Form se data nikalna
+            const name = document.getElementById('senderName').value;
+            const email = document.getElementById('senderEmail').value;
+            const phone = document.getElementById('senderPhone').value;
+            const type = document.getElementById('inquiryType').value;
+            const text = document.getElementById('messageText').value;
+            
+            // Aaj ki date nikalna
+            const dateStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+
+            // 2. Data ka ek object banana
+            const messageData = {
+                id: Date.now(), // Unique ID
+                date: dateStr,
+                name: name,
+                email: email,
+                phone: phone,
+                type: type,
+                text: text
+            };
+
+            // 3. Purane messages fetch karna aur naya add karna (LocalStorage)
+            let allMessages = JSON.parse(localStorage.getItem('shivneriMessages')) || [];
+            allMessages.push(messageData);
+            localStorage.setItem('shivneriMessages', JSON.stringify(allMessages));
+
+            // 4. Form clear karna aur Success Popup dikhana
+            this.reset(); 
+            document.getElementById('success-popup').style.display = 'flex';
+        });
+
+        function closePopup() {
+            document.getElementById('success-popup').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dining - Hotel Shivneri Palace</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Sirf 13th menu ko bada aur center karne ke liye extra style */
+        .special-thali-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            padding: 0 20px;
+        }
+        .special-card {
+            max-width: 900px;
+            width: 100%;
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            flex-wrap: wrap;
+            border: 2px solid #d4af37;
+        }
+        .special-card img {
+            width: 50%;
+            min-height: 350px;
+            object-fit: cover;
+        }
+        .special-info {
+            width: 50%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #fffdf5;
+        }
+        .special-info h3 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        .special-info p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .special-info .price {
+            font-size: 2rem;
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        /* Mobile View ke liye adjustment */
+        @media (max-width: 768px) {
+            .special-card img, .special-info { width: 100%; }
+            .special-card img { min-height: 250px; }
+            .special-info { text-align: center; padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+      <nav class="navbar">
+        <div class="logo">Shivneri Palace</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rooms.html">Rooms</a></li>
+            <li><a href="dining.html" class="active">Dining</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="admin.html">Admin</a></li>
+            <li><a href="abm.html">abm</a></li>
+            <li><a href="order.html">order</a></li>
+            <li><a href="book.html" class="book-nav">Book Now</a></li>
+
+        </ul>
+    </nav>
+    <header class="hero dining-hero">
+        <div class="hero-content">
+            <h1>Royal Maratha Dining</h1>
+            <p>Taste the authentic flavors of Maharashtra</p>
+        </div>
+    </header>
+
+    <section class="menu-container">
+        <h2 class="section-title">Our Signature Unlimited Thalis</h2>
+        
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://b.zmtcdn.com/data/pictures/chains/4/20330144/7bf48810e9ac1f0a89ef6fcc8387ccd3.jpg?fit=around|750:500&crop=750:500;*,*" alt="Peshwai Thali">
+                <h3>unlimited Royal Peshwai Thali</h3>
+                <p>Puran Poli, Katachi Amti, Masale Bhaat, Kothimbir Vadi, and Shrikhand.</p>
+                <span class="price">₹999</span>
+                <a href="order.html?item=Peshwai Thali" class="btn" style="background: #27ae60; margin-top: 10px; display: block; text-align: center;">Order Now</a>
+            </div>
+            
+            <div class="menu-item">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0b/ff/3e/fd/maharashtrian-thali.jpg?w=800&h=-1&s=1" alt="Kolhapuri Thali">
+                <h3>unlimited Spicy Kolhapuri Thali</h3>
+                <p>Pandhra Rassa, Tambda Rassa, Mutton Sukka, Bhakri, and Solkadhi.</p>
+                <span class="price">₹999</span>
+                <a href="order.html?item=Kolhapuri Thali" class="btn" style="background: #27ae60; margin-top: 10px; display: block; text-align: center;">Order Now</a>
+            </div>
+            
+            <div class="menu-item">
+                <img src="https://static.wixstatic.com/media/798804_2c52eea0fee94049ad5ba69a8d0ed6fb~mv2.webp/v1/fill/w_568,h_320,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/798804_2c52eea0fee94049ad5ba69a8d0ed6fb~mv2.webp" alt="Konkani Seafood">
+                <h3>unlimited Konkani Seafood Thali</h3>
+                <p>Surmai Fry, Prawns Curry, Neer Dosa, and Kokum Sherbet.</p>
+                <span class="price">₹999</span>
+                <a href="order.html?item=Konkani Seafood" class="btn" style="background: #27ae60; margin-top: 10px; display: block; text-align: center;">Order Now</a>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://www.interesting-things.net/AnvitasSoulKitchen/wp-content/uploads/2021/07/Malvani-Chicken-Thali-scaled.jpg" alt="Malvani Thali">
+                <h3>unlimited Malvani Chicken Thali</h3>
+                <p>Authentic Malvani Chicken Curry, Kombdi Vade, Rice, and refreshing Solkadhi.</p>
+                <span class="price">₹999</span>
+                <a href="order.html?item=Malvani Thali" class="btn" style="background: #27ae60; margin-top: 10px; display: block; text-align: center;">Order Now</a>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://i.ytimg.com/vi/W_cnf3eMDnc/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAqBA6x2NhK6--UDYSIFdeqThUJQQ" alt="Khandeshi Thali">
+                <h3>unlimited Khandeshi Mutton Thali</h3>
+                <p>Spicy Kala Masala Mutton, Bajri Bhakri, Hirvi Mirchi Thecha, and Onion.</p>
+                <span class="price">₹999</span>
+                <a href="order.html?item=Khandeshi Thali" class="btn" style="background: #27ae60; margin-top: 10px; display: block; text-align: center;">Order Now</a>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://content3.jdmagicbox.com/v2/comp/thane/x8/022pxx22.xx22.151209140410.i2x8/catalogue/vidarbh-king-nagpuri-saoji-restaurant-thane-west-thane-maharashtrian-restaurants-0vlklsvg2j.jpg" alt="Vidarbha Saoji">
+                <h3>unlimited Vidarbha Saoji Thali</h3>
+                <p>Extremely spicy Saoji Chicken, Jowar Roti, Indrayani Rice, and Rassa.</p>
+                <span class="price">₹999</span>
+                <a href="order.html?item=Vidarbha Saoji" class="btn" style="background: #27ae60; margin-top: 10px; display: block; text-align: center;">Order Now</a>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gavran Thali">
+                <h3>unlimited Gavran Kombdi Thali</h3>
+                <p>Traditional village-style Chicken Curry, Thick Bhakri, Indrayani Bhat, and Salad.</p>
+                <span class="price">₹999</span>
+                <a href="order.html?item=Gavran Thali" class="btn" style="background: #27ae60; margin-top: 10px; display: block; text-align: center;">Order Now</a>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0b/ff/3e/fd/maharashtrian-thali.jpg?w=800&h=-1&s=1" alt="Marathwada Thali">
+                <h3>unlimited Marathwada Thali</h3>
+                <p>Zunka Bhakar, Shengdana Chutney, Thecha, Vangyachi Bhaji, and Taak.</p>
+                <span class="price">₹999</span>
+                <a href="order.html?item=Marathwada Thali" class="btn" style="background: #27ae60; margin-top: 10px; display: block; text-align: center;">Order Now</a>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Puneri Misal Thali">
+                <h3>unlimited Puneri Misal Thali</h3>
+                <p>Spicy Misal, Extra Tarri, Butter Pav, Kanda Bhaji, and Sweet Jalebi.</p>
+                <span class="price">₹999</span>
+                <a href="order.html?item=Puneri Misal Thali" class="btn" style="background: #27ae60; margin-top: 10px; display: block; text-align: center;">Order Now</a>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Shravan Upvas Thali">
+                <h3>unlimited Shravan Upvas Thali</h3>
+                <p>Sabudana Khichdi, Rajgira Puri, Batata Bhaji, Shengdana Amti, and Sweet Curd.</p>
+                <span class="price">₹999</span>
+                <a href="order.html?item=Shravan Upvas" class="btn" style="background: #27ae60; margin-top: 10px; display: block; text-align: center;">Order Now</a>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCJqfeF19tCDyA735nwNMZCBAOKMzspfwDMw&s" alt="Solapuri Shenga Thali">
+                <h3>unlimited Solapuri Thali</h3>
+                <p>Shenga Chutney, Kadak Jowar Bhakri, Dal Amti, Rice, and Fresh Dahi.</p>
+                <span class="price">₹999</span>
+                <a href="order.html?item=Solapuri Thali" class="btn" style="background: #27ae60; margin-top: 10px; display: block; text-align: center;">Order Now</a>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Brahmin Thali">
+                <h3>unlimited Kokanastha Veg Thali</h3>
+                <p>Varan Bhat with Ghee, Aluchi Patal Bhaji, Phulka, Modak, and Koshimbir.</p>
+                <span class="price">₹999</span>
+                <a href="order.html?item=Kokanastha Thali" class="btn" style="background: #27ae60; margin-top: 10px; display: block; text-align: center;">Order Now</a>
+            </div>
+        </div>
+
+        <div class="special-thali-container">
+            <div class="special-card">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/19/3c/91/75/vegetarian-thali-unlimited.jpg?w=900&h=500&s=1" alt="Family Thali">
+                <div class="special-info">
+                    <span style="color: #d4af37; font-weight: bold; text-transform: uppercase;">✨ Hotel Special</span>
+                    <h3>Family Unlimited Thali</h3>
+                    <p>Experience our grand family feast featuring Pandhra Rassa, Tambda Rassa, Mutton Sukka, Bhakri, and Solkadhi. Perfect for a royal gathering.</p>
+                    <span class="price">₹2,999</span>
+                    <a href="order.html?item=Family Special Thali" class="btn" style="background: #27ae60; margin-top: 20px; width: fit-content; padding: 12px 30px;">Order Now</a>
+                    <a href="book.html" class="btn" style="margin-top: 10px; width: fit-content; padding: 12px 30px; border: 1px solid #d4af37; background: transparent; color: #333;">Reserve Table</a>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Hotel Shivneri Palace, Pune. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
